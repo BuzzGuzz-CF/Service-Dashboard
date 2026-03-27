@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Line Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand-logo" href="#/dashboard" aria-label="Card Factory home">
+        <img src="assets/cardfacotry-logo.png" alt="Card Factory" />
+      </a>
+      <div class="header-title">
+        <h1>Service Line Dashboard</h1>
+        <p>Operational health at a glance</p>
+      </div>
+      <nav>
+        <a id="nav-dashboard" href="#/dashboard">Dashboard</a>
+        <a id="nav-admin" href="#/admin">Admin</a>
+        <button id="share-btn" class="btn btn-share" onclick="shareState()">Share</button>
+      </nav>
+    </header>
+
+    <main id="app" class="app-shell"></main>
+
+    <template id="dashboard-template">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Service Lines</h2>
+        </div>
+        <div id="criticality-groups" class="criticality-groups">
+        </div>
+      </section>
+    </template>
+
+    <template id="details-template">
+      <section class="panel">
+        <div class="panel-head details-head">
+          <div>
+            <h2 id="details-title"></h2>
+            <p id="details-meta"></p>
+          </div>
+          <a class="btn btn-subtle" href="#/dashboard">Back to Dashboard</a>
+        </div>
+
+        <div id="details-status-pill" class="status-pill"></div>
+
+        <h3>Incident Details</h3>
+        <div id="incident-list" class="incident-list"></div>
+      </section>
+    </template>
+
+    <template id="admin-template">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Admin Console</h2>
+          <p>Update service status and incident information</p>
+        </div>
+
+        <form id="service-form" class="form-grid">
+          <label>
+            Service Line
+            <select id="service-select"></select>
+          </label>
+
+          <label>
+            Status
+            <select id="status-input">
+              <option value="Red">Red</option>
+              <option value="Amber">Amber</option>
+              <option value="Green">Green</option>
+            </select>
+          </label>
+
+          <button class="btn" type="submit">Save Service Update</button>
+        </form>
+
+        <section class="sub-panel">
+          <h3>Add Incident</h3>
+          <form id="incident-form" class="form-grid">
+            <label>
+              Title
+              <input id="incident-title" type="text" required />
+            </label>
+
+            <label>
+              Severity
+              <select id="incident-severity">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+
+            <label class="full-width">
+              Summary
+              <textarea id="incident-summary" rows="3" required></textarea>
+            </label>
+
+            <button class="btn" type="submit">Add Incident</button>
+          </form>
+        </section>
+
+        <section class="sub-panel">
+          <h3>Existing Incidents</h3>
+          <div id="admin-incident-list" class="incident-list"></div>
+        </section>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
